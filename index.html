@@ -37,13 +37,15 @@ svg{display:block}
 /* top bar */
 header{position:relative;flex:none;display:flex;align-items:center;gap:1rem;height:60px;padding:0 clamp(.8rem,3vw,1.6rem);border-bottom:1px solid var(--ln);background:var(--bg)}
 .logo{flex:none;display:block;line-height:0;border-radius:12px}
-.logo.greet{display:flex;align-items:center;width:clamp(170px,17vw,250px);height:44px;padding:0 .8rem;border:2px solid var(--ink);border-radius:99px;background:var(--ti);box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink)}
-.mqw{display:block;width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 10px),transparent)}
-.mq{display:flex;width:max-content;animation:mq 13s linear infinite}
-.mt{display:flex;align-items:center;gap:.6rem;padding-right:.6rem;white-space:nowrap;font:700 .92rem/1 var(--f)}
-.mt i{font-style:normal;color:var(--bl)}
-.logo.greet:hover .mq,.logo.greet:focus-visible .mq{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
+.logo.greet{display:inline-flex;align-items:center;gap:.55rem;width:auto;max-width:225px;height:40px;padding:0 .9rem 0 .75rem;border:1.5px solid var(--ln);border-radius:99px;background:var(--sf);box-shadow:0 1px 2px rgba(15,31,46,.06);text-decoration:none;color:var(--ink);transition:border-color .2s,background-color .2s,transform .2s}
+.logo.greet:hover,.logo.greet:focus-visible{border-color:var(--bl);background:var(--ti);transform:translateY(-1px)}
+.g-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--m);box-shadow:0 0 0 3px color-mix(in srgb,var(--m) 25%,transparent)}
+.g-rot-w{display:block;height:1.25em;overflow:hidden;font:700 .88rem/1.25 var(--f);letter-spacing:-.01em}
+.g-rot{display:flex;flex-direction:column;animation:g-swap 7s cubic-bezier(.65,0,.35,1) infinite}
+.g-t{display:block;height:1.25em;line-height:1.25em;white-space:nowrap;flex:none}
+.g-sub{font-weight:600;color:var(--mu)}
+.logo.greet:hover .g-rot,.logo.greet:focus-visible .g-rot{animation-play-state:paused}
+@keyframes g-swap{0%,40%{transform:translateY(0)}50%,90%{transform:translateY(-1.25em)}100%{transform:translateY(-2.5em)}}
 .pnav{flex:1;min-width:0}
 .tabs{display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;margin:0;padding:0;list-style:none}
 .tabs a,.tabs button{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .9rem;border:0;border-radius:99px;background:none;color:var(--mu);font:600 .93rem var(--f);text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s,color .25s}
@@ -99,11 +101,10 @@ ul.x{margin:0;padding-left:1.15rem}ul.x li{margin-bottom:.3rem}
 @keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.2rem 0 0;padding:0;list-style:none}
-.svc li{background:var(--sf);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:0;transition:transform .2s,box-shadow .2s}
-.svc li:nth-child(3n+1){background:var(--ti)}
-.svc li:hover{transform:translate(-3px,-3px) scale(1.02);box-shadow:7px 7px 0 var(--ink)}
+.svc li{background:var(--sf);border:2px solid var(--ink);border-radius:18px;box-shadow:4px 4px 0 var(--ink);padding:0;transition:transform .2s,box-shadow .2s,background-color .2s}
+.svc li:hover{background:var(--ti);transform:translate(-3px,-3px) scale(1.02);box-shadow:7px 7px 0 var(--ink)}
 .sb{position:relative;display:flex;flex-direction:column;gap:.7rem;width:100%;height:100%;min-height:128px;padding:1rem;border:0;background:none;color:var(--ink);font:700 1.1rem/1.2 var(--f);text-align:left;cursor:pointer;border-radius:16px}
-.sb::after{content:"+";position:absolute;top:.7rem;right:.8rem;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:1.1rem;line-height:1;padding-bottom:2px;transition:transform .25s}
+.sb::after{content:"";position:absolute;top:.7rem;right:.8rem;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;background:linear-gradient(var(--ink),var(--ink)) center/10px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 10px no-repeat;transition:transform .25s}
 .svc li:hover .sb::after{transform:rotate(90deg)}
 .svc svg{width:58px;height:58px}
 .svw{position:relative;width:min(92vw,520px);background:var(--sf);color:var(--ink);border:2px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);padding:1.6rem 1.6rem 1.5rem}
@@ -152,9 +153,11 @@ dialog::backdrop{background:rgba(5,12,20,.82)}
 .lbw img{display:block;max-width:100%;max-height:64vh;margin:0 auto;border-radius:10px;background:#fff}
 .lbc{margin-top:.7rem;background:var(--sf);border-radius:12px;padding:.7rem 1rem;font-size:.95rem;line-height:1.45;max-height:22vh;overflow:auto}
 .lbc strong{display:block}.lbc span{display:block;color:var(--mu)}
-.lbn,.lbx{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--sf);color:var(--ink);font:700 1.4rem/1 var(--f);cursor:pointer;display:grid;place-items:center}
+.lbn,.lbx{width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--sf);color:var(--ink);cursor:pointer;display:grid;place-items:center;line-height:0;transition:background-color .2s,transform .2s}
 .lbn:hover,.lbx:hover{background:var(--ti)}
-.lbx{position:absolute;top:0;right:0;z-index:2;font-size:1.9rem;padding-bottom:3px}
+.lbn svg,.lbx svg{display:block;transition:transform .2s ease}
+.lbx{position:absolute;top:0;right:0;z-index:2}
+.lbx:hover svg{transform:rotate(90deg)}
 .lbk{position:absolute;top:10px;left:0;background:var(--sf);border-radius:99px;padding:.15rem .8rem;font-weight:700;font-size:.9rem;min-height:1.6rem}
 .lbk:empty{display:none}
 .lbn[hidden]{display:none}
@@ -180,8 +183,8 @@ html.js .pn.on::after{transform:rotate(18deg);opacity:.35}
 .tabs a{transition:background-color .25s,color .25s}
 .dots button{transition:width .3s,background-color .3s}
 dialog[open]{animation:zin .25s ease}
-@media (prefers-reduced-motion:reduce){#sv[open]{animation:none}.svc li:hover{transform:none}.mq{animation:none}.mq .mt+.mt{display:none}html.js .rv{opacity:1}html.js .pn.on .rv{animation:none}html.js .pn::before,html.js .pn::after{transition:none;transform:none}html.js .pn::after{opacity:.35;transform:rotate(18deg)}.chip{animation:none}.svc li,.shot button,.shot img,.b{transition:none}dialog[open]{animation:none}}
-.cropt img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+@media (prefers-reduced-motion:reduce){#sv[open]{animation:none}.svc li:hover{transform:none}.g-rot{animation:none}.lbx:hover svg{transform:none}html.js .rv{opacity:1}html.js .pn.on .rv{animation:none}html.js .pn::before,html.js .pn::after{transition:none;transform:none}html.js .pn::after{opacity:.35;transform:rotate(18deg)}.chip{animation:none}.svc li,.shot button,.shot img,.b{transition:none}dialog[open]{animation:none}}
+.cropt img,#design .g4 .shot img{aspect-ratio:4/3;object-fit:cover;object-position:top}
 @media (min-width:861px){
 .dside{display:flex;flex-direction:column;gap:.9rem;min-width:0}.dside .dl{display:flex;justify-content:center;align-items:center;text-align:center;width:100%}
 .drow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin-bottom:.6rem}.drow p{margin:0!important;flex:1 1 22rem}
@@ -201,7 +204,7 @@ dialog[open]{animation:zin .25s ease}
 @media (max-width:860px){
 .chip{width:66px;height:66px;padding:9px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}.hero,.sp,.sp.r{grid-template-columns:1fr}.sp.r>.art{order:0}.ph{order:-1;width:min(72%,320px)}.art svg{max-height:210px}
 .svc{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:1fr 1fr}.pn::before{width:260px;height:260px}.hero{min-height:0}}
-@media (max-width:520px){.g2,.g3,.stats{grid-template-columns:1fr}.dots{display:none}.logo.greet{width:118px;padding:0 .6rem}header{gap:.5rem}.pos{display:block}.pnav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 20px),transparent)}.tabs a,.tabs button{padding:0 .65rem;font-size:.9rem}}
+@media (max-width:520px){.g2,.g3,.stats{grid-template-columns:1fr}.dots{display:none}.logo.greet{max-width:155px;padding:0 .7rem 0 .6rem}.g-rot-w{font-size:.82rem}header{gap:.5rem}.pos{display:block}.pnav{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 20px),transparent)}.tabs a,.tabs button{padding:0 .65rem;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}.chip{animation:none}}
 </style>
 </head>
@@ -228,7 +231,7 @@ dialog[open]{animation:zin .25s ease}
 </defs></svg>
 
 <header>
-  <a class="logo greet" href="#home" aria-label="Hello, I’m Irfan, East Java, Indonesia. Go to Home"><span class="mqw" aria-hidden="true"><span class="mq"><span class="mt"><span>Hello, I’m Irfan</span><i>·</i><span>East Java, Indonesia</span><i>·</i></span><span class="mt"><span>Hello, I’m Irfan</span><i>·</i><span>East Java, Indonesia</span><i>·</i></span></span></span></a>
+  <a class="logo greet" href="#home" aria-label="Hello, I’m Irfan, East Java, Indonesia. Go to Home"><span class="g-dot" aria-hidden="true"></span><span class="g-rot-w" aria-hidden="true"><span class="g-rot"><span class="g-t">Hello, I’m Irfan</span><span class="g-t g-sub">East Java, Indonesia</span><span class="g-t">Hello, I’m Irfan</span></span></span></a>
   <nav class="pnav" aria-label="Primary"><ul class="tabs" id="tabs"></ul></nav>
   <button class="tg" id="tg" type="button" aria-label="Switch between light and dark theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <i class="pbar" id="pbar"></i>
@@ -408,18 +411,18 @@ dialog[open]{animation:zin .25s ease}
 </footer>
 
 <dialog id="sv" aria-labelledby="svt"><div class="svw">
-  <button type="button" class="lbx" id="svx" aria-label="Close details">&times;</button>
+  <button type="button" class="lbx" id="svx" aria-label="Close details"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <svg class="big" id="svi" viewBox="0 0 64 64" aria-hidden="true"></svg>
   <h3 id="svt"></h3>
   <div id="svb"></div>
   <button type="button" class="b m" id="svg">See related work</button>
 </div></dialog>
 <dialog id="lb" aria-label="Image viewer"><div class="lbw">
-  <button type="button" class="lbx" id="lbx" aria-label="Close image viewer">&times;</button>
+  <button type="button" class="lbx" id="lbx" aria-label="Close image viewer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <span class="lbk" id="lbk"></span>
-  <button type="button" class="lbn lbp" id="lbp" aria-label="Previous image">&larr;</button>
+  <button type="button" class="lbn lbp" id="lbp" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   <figure><img id="lbi" alt=""><figcaption class="lbc"><strong id="lbt"></strong><span id="lbs"></span></figcaption></figure>
-  <button type="button" class="lbn lbnx" id="lbnx" aria-label="Next image">&rarr;</button>
+  <button type="button" class="lbn lbnx" id="lbnx" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div></dialog>
 <script>
 (function(){
@@ -507,7 +510,7 @@ dialog[open]{animation:zin .25s ease}
   function count(){document.querySelectorAll('.stats b[data-n]').forEach(function(b){
     var n=+b.dataset.n,pre=b.dataset.p||'',t0=null;
     if(rm){b.textContent=pre+n.toLocaleString('en-US');return;}
-    function f(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/1300),e=1-Math.pow(1-q,3);
+    function f(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/650),e=1-Math.pow(1-q,3);
       b.textContent=pre+Math.round(n*e).toLocaleString('en-US');if(q<1)requestAnimationFrame(f);}
     requestAnimationFrame(f);});}
   if('IntersectionObserver' in window){
