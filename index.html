@@ -355,6 +355,81 @@ dialog[open]{animation:zin .24s var(--ease)}
   .svc li,.svc svg,.sb::after,.shot button,.shot button::after,.shot img,.b,.b svg,.lbx svg,.lbn svg,.ct a,.ct a .arr,.tg,footer button,footer button svg{transition:none}
   .svc li:hover,.lbx:hover svg,.tg:hover{transform:none}
 }
+
+/* enhanced ornaments & ambient polish */
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes floatAlt{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-9px) rotate(6deg)}}
+html.js .pn.on::before{transform:none;opacity:1;animation:spinSlow 48s linear infinite}
+.sec-tag{position:relative}
+.sec-tag::after{content:"";display:inline-block;width:22px;height:1.5px;border-radius:99px;background:linear-gradient(90deg,var(--bl),transparent);margin-left:.15rem}
+
+/* decorative floating geometric ornaments */
+.orn-g{position:absolute;pointer-events:none;z-index:0;opacity:.78;transition:opacity .6s ease}
+.orn-g.o-tr{right:18px;top:18px;color:var(--bl);animation:floatAlt 7s ease-in-out infinite}
+.orn-g.o-bl{left:14px;bottom:14px;color:var(--m);animation:floatAlt 8.5s ease-in-out 1.2s infinite}
+.orn-g.o-mid{right:42%;top:12%;color:var(--y);animation:twinkle 5s ease-in-out .6s infinite}
+.orn-g.o-br{right:26px;bottom:22px;color:var(--c);animation:floatAlt 6.8s ease-in-out .8s infinite}
+.orn-frame{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orn-frame::before,.orn-frame::after{content:"";position:absolute;width:16px;height:16px;border-color:color-mix(in srgb,var(--bl) 28%,transparent);border-style:solid;pointer-events:none}
+.orn-frame::before{top:14px;left:14px;border-width:2px 0 0 2px;border-radius:4px 0 0 0}
+.orn-frame::after{bottom:14px;right:14px;border-width:0 2px 2px 0;border-radius:0 0 4px 0}
+
+/* subtle card pointer spotlight */
+.svc li,.hi-card,.stats div,.ct a{position:relative;overflow:hidden}
+.svc li::before,.hi-card::before,.stats div::before,.ct a::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--bl) 13%,transparent),transparent 70%);
+  transition:opacity .28s ease
+}
+.svc li:hover::before,.hi-card:hover::before,.stats div:hover::before,.ct a:hover::before{opacity:1}
+
+/* modern pointer effects (fine pointer / desktop only) */
+.ptr-glow,.ptr-ring{position:fixed;left:0;top:0;pointer-events:none;opacity:0;will-change:transform,opacity}
+.ptr-glow{
+  z-index:15;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--bl) 12%,transparent) 0%,color-mix(in srgb,var(--m) 5%,transparent) 42%,transparent 72%);
+  transition:opacity .35s ease
+}
+.ptr-ring{
+  z-index:9999;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+  border:1.5px solid color-mix(in srgb,var(--bl) 72%,transparent);
+  background:color-mix(in srgb,var(--bl) 4%,transparent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--sf) 30%,transparent);
+  transition:width .24s var(--ease),height .24s var(--ease),margin .24s var(--ease),border-color .22s ease,background-color .22s ease,opacity .25s ease
+}
+.ptr-ring.on,.ptr-glow.on{opacity:1}
+.ptr-ring.hov{
+  width:42px;height:42px;margin:-21px 0 0 -21px;
+  border-color:var(--bl);
+  background:color-mix(in srgb,var(--bl) 12%,transparent)
+}
+.ptr-ring.zm{
+  width:48px;height:48px;margin:-24px 0 0 -24px;
+  border-color:var(--m);border-width:2px;
+  background:color-mix(in srgb,var(--m) 14%,transparent)
+}
+.ptr-ring.dn{
+  width:20px;height:20px;margin:-10px 0 0 -10px;
+  border-color:var(--m);
+  background:color-mix(in srgb,var(--m) 22%,transparent)
+}
+.ptr-rip{
+  position:fixed;left:0;top:0;z-index:9998;pointer-events:none;
+  width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  border:1.5px solid var(--bl);
+  animation:ptrRip .48s var(--ease) forwards
+}
+@keyframes ptrRip{
+  from{opacity:.75;transform:translate3d(var(--rx),var(--ry),0) scale(.6)}
+  to{opacity:0;transform:translate3d(var(--rx),var(--ry),0) scale(3.4)}
+}
+@media (max-width:680px){.orn-g,.orn-frame{display:none}}
+@media (hover:none),(pointer:coarse){.ptr-glow,.ptr-ring,.ptr-rip{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html.js .pn.on::before,.orn-g{animation:none}
+  .ptr-glow,.ptr-ring,.ptr-rip{display:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -389,7 +464,7 @@ dialog[open]{animation:zin .24s var(--ease)}
 
 <main class="track" id="track" aria-label="Portfolio sections">
 
-<section class="pn" id="home" tabindex="0" aria-label="Home" data-t="Home"><div class="pw hero">
+<section class="pn" id="home" tabindex="0" aria-label="Home" data-t="Home"><div class="orn-frame" aria-hidden="true"></div><svg class="orn-g o-mid" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2l2 7.5L21.5 12 14 14.5 12 22l-2-7.5L2.5 12 10 9.5z"/></svg><svg class="orn-g o-br" viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="14" stroke-dasharray="4 5"/><circle cx="24" cy="24" r="4" fill="currentColor" stroke="none"/></svg><div class="pw hero">
   <div>
     <div class="eyebrow"><span class="ey-spark" aria-hidden="true">✦</span><span>Open for Data Analyst &amp; Operations Roles</span></div>
     <h1>Muhammad Irfan Nuha</h1>
@@ -409,7 +484,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn" id="about" tabindex="0" aria-label="About" data-t="About"><div class="pw sp">
+<section class="pn" id="about" tabindex="0" aria-label="About" data-t="About"><div class="orn-frame" aria-hidden="true"></div><svg class="orn-g o-tr" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M24 8v8M24 32v8M8 24h8M32 24h8"/><circle cx="24" cy="24" r="5"/></svg><div class="pw sp">
   <div class="art"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a bank building with coins and bar charts"><use href="#ill-bank"/></svg></div>
   <div>
     <span class="sec-tag">01 · Profile</span>
@@ -425,7 +500,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn" id="services" tabindex="0" aria-label="Services" data-t="Services"><div class="pw">
+<section class="pn" id="services" tabindex="0" aria-label="Services" data-t="Services"><div class="orn-frame" aria-hidden="true"></div><svg class="orn-g o-br" viewBox="0 0 44 44" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="10" y="10" width="24" height="24" rx="6" transform="rotate(14 22 22)"/><circle cx="22" cy="22" r="3" fill="currentColor" stroke="none"/></svg><div class="pw">
   <span class="sec-tag">02 · Capabilities</span>
   <h2>My services</h2>
   <ul class="svc">
@@ -440,7 +515,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </ul>
 </div></section>
 
-<section class="pn tight" id="analysis" tabindex="0" aria-label="Product sales analysis" data-t="Analysis"><div class="pw sp">
+<section class="pn tight" id="analysis" tabindex="0" aria-label="Product sales analysis" data-t="Analysis"><div class="orn-frame" aria-hidden="true"></div><div class="pw sp">
   <div>
     <div class="art" style="max-width:300px;margin-bottom:.6rem"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a database, charts and code"><use href="#ill-data"/></svg></div>
     <span class="sec-tag">Project 01 · SQL &amp; Python</span>
@@ -458,7 +533,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn tight" id="dashboard" tabindex="0" aria-label="Campaign trend dashboard" data-t="Dashboard"><div class="pw">
+<section class="pn tight" id="dashboard" tabindex="0" aria-label="Campaign trend dashboard" data-t="Dashboard"><div class="orn-frame" aria-hidden="true"></div><div class="pw">
   <span class="sec-tag">Project 02 · BI Dashboard</span>
   <h2>Campaign trend dashboard</h2>
   <div class="drow"><p>Built in Looker Studio with filters for date range, category, payment and transaction value.</p></div>
@@ -470,7 +545,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   <h3>Tools</h3><ul class="tl"><li>Looker Studio</li></ul>
 </div></section>
 
-<section class="pn tight" id="reports" tabindex="0" aria-label="Sales report and data cleansing" data-t="Reports"><div class="pw sp r cr">
+<section class="pn tight" id="reports" tabindex="0" aria-label="Sales report and data cleansing" data-t="Reports"><div class="orn-frame" aria-hidden="true"></div><div class="pw sp r cr">
   <div>
     <div class="art" style="max-width:300px;margin-bottom:.6rem"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a spreadsheet with progress bars"><use href="#ill-sales"/></svg></div>
     <span class="sec-tag">Project 03 · Excel &amp; Reporting</span>
@@ -491,7 +566,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn tight" id="credit" tabindex="0" aria-label="Credit analysis presentation" data-t="Credit"><div class="pw sp">
+<section class="pn tight" id="credit" tabindex="0" aria-label="Credit analysis presentation" data-t="Credit"><div class="orn-frame" aria-hidden="true"></div><div class="pw sp">
   <div>
     <div class="art" style="max-width:300px;margin-bottom:.6rem"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a presentation board with five columns and a magnifying glass"><use href="#ill-credit"/></svg></div>
     <span class="sec-tag">Project 04 · Financial Deck</span>
@@ -510,7 +585,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn tight" id="design" tabindex="0" aria-label="Graphic design" data-t="Design"><div class="pw">
+<section class="pn tight" id="design" tabindex="0" aria-label="Graphic design" data-t="Design"><div class="orn-frame" aria-hidden="true"></div><div class="pw">
   <div class="sp cd" style="margin-bottom:1.4rem">
     <div class="art"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a paint palette, a flyer and a pen"><use href="#ill-design"/></svg></div>
     <div><span class="sec-tag">Project 05 · Visual Design</span><h2>Graphic design</h2><p>E-money event visuals, a corporate flyer and a sales brochure.</p><ul class="tl"><li>Canva</li><li>Adobe Photoshop</li><li>CorelDRAW</li></ul></div>
@@ -523,7 +598,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn tight" id="social" tabindex="0" aria-label="Social media management" data-t="Social"><div class="pw sp cs">
+<section class="pn tight" id="social" tabindex="0" aria-label="Social media management" data-t="Social"><div class="orn-frame" aria-hidden="true"></div><div class="pw sp cs">
   <div>
     <div class="art" style="max-width:260px;margin-bottom:.6rem"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of a phone with a social media post, hearts and a play button"><use href="#ill-social"/></svg></div>
     <span class="sec-tag">Project 06 · Social Media</span>
@@ -549,7 +624,7 @@ dialog[open]{animation:zin .24s var(--ease)}
   </div>
 </div></section>
 
-<section class="pn" id="contact" tabindex="0" aria-label="Contact" data-t="Contact"><div class="pw sp r">
+<section class="pn" id="contact" tabindex="0" aria-label="Contact" data-t="Contact"><div class="orn-frame" aria-hidden="true"></div><svg class="orn-g o-br" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><div class="pw sp r">
   <div>
     <span class="sec-tag">Get in touch</span>
     <h2>Let’s work together</h2>
@@ -561,7 +636,7 @@ dialog[open]{animation:zin .24s var(--ease)}
       <li><a href="https://www.linkedin.com/in/muharfanu/" target="_blank" rel="noopener noreferrer" aria-label="Open Muhammad Irfan Nuha’s LinkedIn profile in a new tab"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="6.5" r="2"/><rect x="4.6" y="9.6" width="3.8" height="10.2"/><path d="M10.4 9.6h3.6v1.5c.6-1 1.8-1.8 3.6-1.8 3.5 0 4.1 2.3 4.1 5.3v5.2h-3.8v-4.6c0-1.1 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4v4.7h-3.8z"/></svg></span><span><small>LinkedIn</small>linkedin.com/in/muharfanu</span><svg class="arr" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
       <li><div class="na"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><span><small>WhatsApp</small>Available by request</span></div></li>
     </ul>
-    <p class="copy">Portfolio | 2026 · Muhammad Irfan Nuha</p>
+    <p class="copy">Portfolio | 2027 · Muhammad Irfan Nuha</p>
   </div>
   <div class="art"><svg viewBox="0 0 360 260" role="img" aria-label="Illustration of an envelope and a paper plane"><use href="#ill-mail"/></svg></div>
 </div></section>
@@ -589,6 +664,8 @@ dialog[open]{animation:zin .24s var(--ease)}
   <figure><img id="lbi" alt=""><figcaption class="lbc"><strong id="lbt"></strong><span id="lbs"></span></figcaption></figure>
   <button type="button" class="lbn lbnx" id="lbnx" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div></dialog>
+<div class="ptr-glow" id="ptrg" aria-hidden="true"></div>
+<div class="ptr-ring" id="ptrr" aria-hidden="true"></div>
 <script>
 (function(){
   var r=document.documentElement,tr=document.getElementById('track'),ps=[].slice.call(tr.children),
@@ -689,6 +766,50 @@ dialog[open]{animation:zin .24s var(--ease)}
   }else{r.classList.remove('js');}
   function prog(){var m=tr.scrollWidth-tr.clientWidth;pb.style.transform='scaleX('+(m>0?tr.scrollLeft/m:0)+')';}
   tr.addEventListener('scroll',prog,{passive:true});
+  /* modern pointer effect & card spotlight */
+  if(!rm && matchMedia('(hover: hover) and (pointer: fine)').matches){
+    var pg=document.getElementById('ptrg'),pr=document.getElementById('ptrr'),
+    tx=-200,ty=-200,rx=-200,ry=-200,gx=-200,gy=-200,raf=0,vis=false;
+    function tick(){
+      rx+=(tx-rx)*.22;ry+=(ty-ry)*.22;
+      gx+=(tx-gx)*.11;gy+=(ty-gy)*.11;
+      pr.style.transform='translate3d('+rx.toFixed(1)+'px,'+ry.toFixed(1)+'px,0)';
+      pg.style.transform='translate3d('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px,0)';
+      if(Math.abs(tx-rx)>.15||Math.abs(ty-ry)>.15||Math.abs(tx-gx)>.15||Math.abs(ty-gy)>.15){
+        raf=requestAnimationFrame(tick);
+      }else{raf=0;}
+    }
+    function kick(){if(!raf)raf=requestAnimationFrame(tick);}
+    document.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      tx=e.clientX;ty=e.clientY;
+      if(!vis){vis=true;rx=gx=tx;ry=gy=ty;pr.classList.add('on');pg.classList.add('on');}
+      var el=e.target&&e.target.closest?e.target.closest('a,button,.chip,.hi-card'):null;
+      var zm=el&&el.matches&&el.matches('.shot button');
+      pr.classList.toggle('zm',!!zm);
+      pr.classList.toggle('hov',!!el&&!zm);
+      var card=e.target&&e.target.closest?e.target.closest('.svc li,.hi-card,.stats div,.ct a'):null;
+      if(card){
+        var b=card.getBoundingClientRect();
+        card.style.setProperty('--mx',(e.clientX-b.left).toFixed(0)+'px');
+        card.style.setProperty('--my',(e.clientY-b.top).toFixed(0)+'px');
+      }
+      kick();
+    },{passive:true});
+    document.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='touch')return;
+      pr.classList.add('dn');
+      var rip=document.createElement('i');
+      rip.className='ptr-rip';
+      rip.style.setProperty('--rx',e.clientX+'px');
+      rip.style.setProperty('--ry',e.clientY+'px');
+      document.body.appendChild(rip);
+      setTimeout(function(){if(rip.parentNode)rip.parentNode.removeChild(rip);},500);
+    },{passive:true});
+    document.addEventListener('pointerup',function(){pr.classList.remove('dn');},{passive:true});
+    document.addEventListener('pointerleave',function(){vis=false;pr.classList.remove('on','hov','zm','dn');pg.classList.remove('on');});
+    window.addEventListener('blur',function(){vis=false;pr.classList.remove('on','hov','zm','dn');pg.classList.remove('on');});
+  }
   fromHash(true);sync();prog();
 })();
 </script>
